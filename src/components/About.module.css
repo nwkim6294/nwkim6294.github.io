@@ -95,6 +95,7 @@
 
 /* ── Award ── */
 .awardItem { display: flex; gap: 14px; align-items: flex-start; }
+.awardItem + .awardItem { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border-strong); }
 .awardBadge { font-size: 22px; flex-shrink: 0; }
 .awardTitle { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
 .awardMeta  { font-size: 12px; color: var(--accent); margin-bottom: 3px; font-family: 'Inter', sans-serif; }

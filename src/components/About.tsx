@@ -18,6 +18,18 @@ const EDUCATION = [
 
 const AWARDS = [
   {
+    title: '제8회 산학연계 SW프로젝트 전시회 장려상',
+    org: '광운대학교 산학연계 SW프로젝트',
+    date: '2024.11',
+    desc: '어드밴텍케이알 연계 — 협동로봇 AI 예지보전 및 실시간 모니터링 시스템 개발',
+  },
+  {
+    title: '2024 Advantech AIoT InnoWorks 프로그램 발표회 우수상',
+    org: '어드밴텍케이알',
+    date: '2024.09',
+    desc: '협동로봇 센서 데이터 기반 AI 이상 탐지 및 상태 예측 솔루션 개발',
+  },
+  {
     title: '2021 이브와 공모전 입선',
     org: '한컴인텔리전스',
     date: '2021.12',
@@ -28,7 +40,7 @@ const AWARDS = [
 const STATS = [
   { number: '7',    label: '프로젝트' },
   { number: '3',    label: '학회 발표' },
-  { number: '1',    label: '수상' },
+  { number: '3',    label: '수상' },
 ] as const;
 
 export default function About() {
