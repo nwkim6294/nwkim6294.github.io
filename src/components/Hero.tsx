@@ -6,10 +6,10 @@ function scrollTo(href: string) {
 }
 
 const PREVIEW = [
-  { num: '01', title: 'AI기반 회의록 관리 시스템 (DialoG)', result: 'STT 스트리밍 · WebSocket 500ms · AI 비용 80%↓' },
-  { num: '02', title: 'AI 여행 플랫폼 (TripMoa)',           result: '진행중 · 동선 최적화 30%↑ · LangChain + HyperCLOVA X' },
-  { num: '03', title: 'Robot Arm AI 이상 탐지 솔루션',       result: '데이터 수집 100회/s · 학회 발표 · SW등록' },
-  { num: '04', title: '협동로봇 결제·포장 로봇시스템',       result: 'YOLOv4 90% · CRNN 96% · 로보월드 전시' },
+  { num: '01', title: 'AI기반 회의록 관리 시스템 (DialoG)', result: '실시간 STT 스트리밍 · 화자 구분 · 배포 환경 구성' },
+  { num: '02', title: 'AI 기반 협업형 여행 관리 플랫폼 (TripMoa)', result: '2026.12 완료 · 동선 최적화 30%↑ · 실시간 공동 편집' },
+  { num: '03', title: 'Robot Arm AI 이상 탐지 솔루션',       result: 'UR3e 센서 수집 · 학회 발표 · SW등록' },
+  { num: '04', title: '협동로봇 결제·포장 로봇시스템',       result: '키오스크·로봇·대시보드 통합 · 로보월드 전시' },
 ];
 
 export default function Hero() {

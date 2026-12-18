@@ -19,9 +19,9 @@ const CATEGORIES: Category[] = [
     skills: ['MySQL', 'Redis'],
   },
   {
-    label: 'AI / LLM',
+    label: 'AI',
     color: '#f59e0b',
-    skills: ['HyperCLOVA X', 'CLOVA Speech', 'LangChain', 'YOLOv4', 'OpenCV'],
+    skills: ['CLOVA Speech', 'YOLOv4', 'OpenCV', 'LightGBM', 'CatBoost'],
   },
   {
     label: 'Frontend',

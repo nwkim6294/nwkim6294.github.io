@@ -26,7 +26,7 @@ const AWARDS = [
 ] as const;
 
 const STATS = [
-  { number: '6',    label: '프로젝트' },
+  { number: '7',    label: '프로젝트' },
   { number: '3',    label: '학회 발표' },
   { number: '1',    label: '수상' },
 ] as const;
@@ -46,7 +46,7 @@ export default function About() {
           >
             <h2 className={styles.title}>코드로 아이디어를<br />현실로 만듭니다.</h2>
             <p className={styles.bio}>
-              Java·Spring Boot 기반 백엔드 서버 설계부터 Python·FastAPI를 활용한 AI 파이프라인 연동까지, 서버 전반을 직접 구현해온 개발자입니다. 산업용 로봇 이상 탐지, AI 회의 보조, AI 여행 플랫폼 등 다양한 도메인에서 실서비스 배포 경험을 쌓았습니다.
+              Java·Spring Boot 기반 백엔드 서버 설계부터 Python·FastAPI를 활용한 AI 파이프라인 연동까지, 서버 전반을 직접 구현해온 개발자입니다. 산업용 로봇 이상 탐지, AI 회의 보조, AI 기반 협업형 여행 관리 플랫폼 등 다양한 도메인에서 실서비스 배포 경험을 쌓았습니다.
             </p>
             <p className={styles.bio} style={{ marginTop: '12px' }}>
               광운대학교 정보융합학부를 졸업했으며, 여러 학회·전시 참여와 실프로젝트를 통해 실무에 가까운 경험을 쌓아왔습니다. 2026년에는 LG AI연구원이 주관하는 LG Aimers 9기(Phase 1·2)를 수료했습니다.
