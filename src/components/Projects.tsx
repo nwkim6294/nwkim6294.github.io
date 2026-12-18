@@ -56,57 +56,8 @@ const MINI_PROJECTS: MiniProject[] = [
 const PROJECTS: Project[] = [
   {
     number: '01',
-    title: 'AI기반 회의록 관리 시스템 (DialoG)',
-    subtitle: '팀 프로젝트',
-    events: ['이젠아카데미DX교육센터 백엔드 웹개발자 부트캠프'],
-    desc: '회의 내용을 실시간 텍스트화하고, 회의록·일정을 자동 생성하며 챗봇으로 회의 내용을 검색·질의할 수 있는 웹 서비스입니다.',
-    role: [
-      '실시간 STT 서버 개발 — 브라우저 AudioWorklet이 48kHz 입력을 16kHz Int16 PCM으로 변환해 WebSocket으로 전송하고, 서버에서 10ms(320B) 프레임으로 분할해 CLOVA Speech gRPC로 스트리밍',
-      '화자 구분(Diarization) 구현 — 회의 종료 후 녹음본을 Object Storage에 업로드하고 CLOVA 장문 인식(비동기)으로 최대 10인 화자를 분리, 결과 JSON을 받아 화자별 발화와 발언 비율 산출',
-      '프론트엔드 기본 구조 설계 — 서비스 페이지 9개의 HTML/CSS/JS 구조 설계, 실시간 음성 녹음·STT 처리 화면 구현',
-      '배포 환경 구성 — AI 서버 Dockerfile 작성, Docker Compose로 AI·백엔드·프론트·Redis·Caddy 구성(AWS RDS 연동), Caddy에 AI 서버 라우트 추가',
-      'Spring Boot 백엔드와 STT·화자 분석 서버 연동',
-    ],
-    decisions: [
-      {
-        title: 'STT와 화자 구분을 2단계로 분리',
-        body: 'CLOVA Speech 스트리밍(gRPC) 응답에는 화자 정보가 없어서, 실시간 자막은 스트리밍으로 처리하고 회의 종료 후 녹음본을 Object Storage에 올려 장문 인식(비동기)으로 화자를 분석하도록 나눴습니다. 업로드 완료 이벤트가 끝난 뒤에 종료 신호를 보내, 분석 요청 시점에 파일이 항상 존재하도록 순서를 보장했습니다.',
-      },
-      {
-        title: '브라우저에서 16kHz PCM으로 변환 후 서버에서 10ms 프레임 분할',
-        body: '브라우저 마이크 입력(48kHz)을 AudioWorklet에서 16kHz Int16 PCM으로 변환해 WebSocket으로 보내고, 서버는 임의 크기로 도착하는 청크를 버퍼에 쌓아 정확히 10ms(320B) 단위로 잘라 gRPC에 전달합니다. 서버 마이크(PyAudio) 방식에서 브라우저 입력 방식으로 구조를 변경했습니다.',
-      },
-      {
-        title: 'DB를 MySQL 컨테이너에서 AWS RDS로 전환',
-        body: 'Compose의 MySQL 컨테이너 대신 RDS를 사용하도록 구성하고, Redis에는 헬스체크를 두어 AI 서버가 Redis 정상 기동 이후에만 시작되도록 했습니다.',
-      },
-    ],
-    troubleshooting: [
-      {
-        title: '배포 환경에서 실시간 STT가 동작하지 않던 문제',
-        problem: '로컬에서는 실시간 STT가 정상 동작했지만, 배포 후에는 음성 인식이 시작되지 않았습니다.',
-        cause: 'WebSocket 주소가 ws://localhost:8000으로 하드코딩되어 있어, 배포 환경에서는 브라우저가 사용자 PC의 localhost로 접속을 시도했고 HTTPS 페이지의 ws:// 연결은 차단되었습니다. 또한 리버스 프록시에 AI 서버로 가는 경로가 없어 요청이 도달하지 못했습니다.',
-        solution: '페이지 프로토콜에 따라 ws/wss를 선택하고 location.host 기준 상대 경로로 변경했습니다. Caddy 리버스 프록시에 AI 서버 라우트(/ws, /api/analyze)를 추가해 해당 요청을 AI 서버로 전달했습니다.',
-        result: '배포 환경에서 실시간 STT와 화자 분석이 동작하게 되었습니다.',
-      },
-      {
-        title: '실시간 인식 결과의 문장이 끊기거나 붙던 문제',
-        problem: '인식 결과에서 문장이 중간에 끊기거나 여러 문장이 길게 붙어 회의록 가독성이 떨어졌습니다.',
-        cause: 'CLOVA 스트리밍은 문장이 아닌 끝점(EPD) 기준 단위로 응답하고, 분할 임계값(무음·지속시간·음절)의 기본값이 모두 미사용(0)이라 문장 경계를 앱에서 직접 판단해야 했습니다.',
-        solution: '무음 700ms·최대 발화 8초·음절 80개 기준의 semanticEpd를 설정하고, 문장부호를 우선으로 길이 조건을 결합한 종결 판정 로직으로 재설계했습니다. 최소 길이를 2자에서 5자로 올리고 끊김 판정에 길이 조건을 추가했으며, 임계값은 환경변수로 분리해 코드 수정 없이 조정할 수 있게 했습니다.',
-        result: '문장 중간 끊김과 과도하게 붙는 현상이 줄었습니다.',
-      },
-    ],
-    tags: ['Python', 'FastAPI', 'CLOVA Speech', 'WebSocket', 'gRPC', 'AudioWorklet', 'Object Storage', 'Spring Boot', 'Docker', 'Nginx', 'AWS EC2'],
-    links: [
-      { label: 'GitHub',    href: 'https://github.com/DialoG1125',               type: 'github'  },
-      { label: 'YouTube',   href: 'https://www.youtube.com/watch?v=CXcnrlnhUwg', type: 'youtube' },
-    ],
-  },
-  {
-    number: '02',
     title: 'AI 기반 협업형 여행 관리 플랫폼 (TripMoa)',
-    subtitle: '팀 프로젝트 · 2026.12 완료',
+    subtitle: '팀 프로젝트',
     events: ['2026.12 완료'],
     desc: '여행 일정 자동 생성·관리부터 동행자 매칭, 정산까지 여행의 전 과정을 동행자와 함께 관리할 수 있는 AI 기반 협업형 여행 관리 플랫폼입니다.',
     role: [
@@ -168,21 +119,80 @@ const PROJECTS: Project[] = [
     ],
   },
   {
-    number: '03',
-    title: 'Robot Arm 센싱을 통한 AI 예시보전 솔루션 개발 및 구현',
-    subtitle: '팀 프로젝트',
-    events: ['산학연계 SW프로젝트', '2024년 대한산업공학회 추계학술대회', 'SW등록 C-2024-040063'],
-    desc: '산업용 로봇 팔(UR3e)의 6축 센서 데이터를 CAE+GRU 모델로 분석해 이상 동작을 실시간으로 탐지·시각화하는 AI 솔루션입니다.',
+    number: '02',
+    title: 'LG Aimers 9기 해커톤 — 투구 제구 성공 확률 예측',
+    subtitle: '팀 프로젝트(5인) · Phase 2 해커톤',
+    events: ['LG Aimers 9기 (LG AI연구원)', 'Private 리더보드 494위'],
+    desc: 'LG 트윈스 데이터분석팀이 출제한 과제로, 2019~2024 시즌 투구 데이터를 학습해 2025 시즌(정답 비공개) 투구의 제구 성공 확률을 예측하는 모델을 개발했습니다. 최종 Private 점수 969.63511로 494위를 기록했습니다(총 제출 48회).',
     role: [
-      '센서 데이터 수집 환경 구축 — WISE-2410·EVA-2210 장비를 UR3e 컨트롤러에 연결해 Modbus/TCP로 6축 센서 데이터(진동·전류·속도·위치·온도)를 실시간 수집, 3일간 일일 6시간 반복 동작으로 학습 데이터 확보',
-      'WISE-PaaS/Dashboard 구성 — SingleStat·Graph·Thermometer 패널로 센서 데이터와 이상 탐지 현황(정상·주의·이상) 시각화 (AI 모델: 타 팀원 담당, CAE MSE 0.0095 / GRU MSE 0.00004 달성)',
-      'AWS EC2에 Flask 서버와 MySQL 배포',
-      'LINE 실시간 알림 연동 (WISE-PaaS/Notification) — 이상 감지 시 담당자에게 즉시 푸시 발송, 팀장으로 일정·역할 분배 총괄',
+      '투구 단위 피처 설계 — 투수 최근 경기 흐름, 투수·타자 매치업 차이, 구종 분포 엔트로피, 카운트·주자·후반 이닝·2아웃을 합친 압박 점수, 월·카운트·이닝별 Trackman 구속·회전수·무브먼트 집계, 클러치·주자 있을 때·후반 이닝 조건부 제구 성공률 등 46개 피처',
+      '시간 누수 방지 — 집계 피처를 시즌·월 기준 과거 시점 값만 쓰도록 결합하고, 테스트 각 행을 독립적으로 예측하도록 룩업을 학습 시점에 미리 계산해 정적 파일로 사용',
+      'LightGBM·CatBoost 시드 앙상블과 로지스틱 회귀 스태킹으로 추론 파이프라인 구성, 팀원의 하이퍼파라미터·ID 피처 레시피와 결합',
     ],
-    tags: ['Python', 'Flask', 'MySQL', 'TensorFlow', 'CAE', 'GRU', 'WISE-PaaS', 'Modbus', 'AWS EC2'],
+    decisions: [
+      {
+        title: '집계 피처는 과거 시점 값만 결합해 미래 정보 차단',
+        body: '투수·타자의 누적 성공률이나 Trackman 집계를 그대로 붙이면 같은 시점·미래 데이터가 섞일 수 있어서, 시즌과 월을 하나의 시간 키로 만들어 backward as-of 결합(같은 시점은 제외)으로 직전까지의 값만 쓰도록 했습니다.',
+      },
+      {
+        title: '테스트 행을 독립적으로 예측하도록 룩업을 사전 계산',
+        body: '추론 시 다른 테스트 행이나 전체 분포를 참조하지 않도록, 학습 데이터와 제공된 Trackman 과거 로그만으로 집계를 미리 계산해 정적 파일로 저장했습니다. 추론 스크립트는 각 행 자신의 값으로 조회하고 예측만 합니다.',
+      },
+      {
+        title: 'LightGBM과 CatBoost를 각각 10개 시드로 앙상블한 뒤 스태킹',
+        body: '두 모델의 예측을 시드별로 평균해 분산을 줄이고, 두 모델의 logit과 카운트 압박 지표를 입력으로 로지스틱 회귀 메타모델을 학습시켜 최종 확률을 만들었습니다.',
+      },
+    ],
+    tags: ['Python', 'LightGBM', 'CatBoost', 'pandas', 'Stacking', 'Trackman'],
+    links: [],
+  },
+  {
+    number: '03',
+    title: 'AI기반 회의록 관리 시스템 (DialoG)',
+    subtitle: '팀 프로젝트',
+    events: ['이젠아카데미DX교육센터 백엔드 웹개발자 부트캠프'],
+    desc: '회의 내용을 실시간 텍스트화하고, 회의록·일정을 자동 생성하며 챗봇으로 회의 내용을 검색·질의할 수 있는 웹 서비스입니다.',
+    role: [
+      '실시간 STT 서버 개발 — 브라우저 AudioWorklet이 48kHz 입력을 16kHz Int16 PCM으로 변환해 WebSocket으로 전송하고, 서버에서 10ms(320B) 프레임으로 분할해 CLOVA Speech gRPC로 스트리밍',
+      '화자 구분(Diarization) 구현 — 회의 종료 후 녹음본을 Object Storage에 업로드하고 CLOVA 장문 인식(비동기)으로 최대 10인 화자를 분리, 결과 JSON을 받아 화자별 발화와 발언 비율 산출',
+      '프론트엔드 기본 구조 설계 — 서비스 페이지 9개의 HTML/CSS/JS 구조 설계, 실시간 음성 녹음·STT 처리 화면 구현',
+      '배포 환경 구성 — AI 서버 Dockerfile 작성, Docker Compose로 AI·백엔드·프론트·Redis·Caddy 구성(AWS RDS 연동), Caddy에 AI 서버 라우트 추가',
+      'Spring Boot 백엔드와 STT·화자 분석 서버 연동',
+    ],
+    decisions: [
+      {
+        title: 'STT와 화자 구분을 2단계로 분리',
+        body: 'CLOVA Speech 스트리밍(gRPC) 응답에는 화자 정보가 없어서, 실시간 자막은 스트리밍으로 처리하고 회의 종료 후 녹음본을 Object Storage에 올려 장문 인식(비동기)으로 화자를 분석하도록 나눴습니다. 업로드 완료 이벤트가 끝난 뒤에 종료 신호를 보내, 분석 요청 시점에 파일이 항상 존재하도록 순서를 보장했습니다.',
+      },
+      {
+        title: '브라우저에서 16kHz PCM으로 변환 후 서버에서 10ms 프레임 분할',
+        body: '브라우저 마이크 입력(48kHz)을 AudioWorklet에서 16kHz Int16 PCM으로 변환해 WebSocket으로 보내고, 서버는 임의 크기로 도착하는 청크를 버퍼에 쌓아 정확히 10ms(320B) 단위로 잘라 gRPC에 전달합니다. 서버 마이크(PyAudio) 방식에서 브라우저 입력 방식으로 구조를 변경했습니다.',
+      },
+      {
+        title: 'DB를 MySQL 컨테이너에서 AWS RDS로 전환',
+        body: 'Compose의 MySQL 컨테이너 대신 RDS를 사용하도록 구성하고, Redis에는 헬스체크를 두어 AI 서버가 Redis 정상 기동 이후에만 시작되도록 했습니다.',
+      },
+    ],
+    troubleshooting: [
+      {
+        title: '배포 환경에서 실시간 STT가 동작하지 않던 문제',
+        problem: '로컬에서는 실시간 STT가 정상 동작했지만, 배포 후에는 음성 인식이 시작되지 않았습니다.',
+        cause: 'WebSocket 주소가 ws://localhost:8000으로 하드코딩되어 있어, 배포 환경에서는 브라우저가 사용자 PC의 localhost로 접속을 시도했고 HTTPS 페이지의 ws:// 연결은 차단되었습니다. 또한 리버스 프록시에 AI 서버로 가는 경로가 없어 요청이 도달하지 못했습니다.',
+        solution: '페이지 프로토콜에 따라 ws/wss를 선택하고 location.host 기준 상대 경로로 변경했습니다. Caddy 리버스 프록시에 AI 서버 라우트(/ws, /api/analyze)를 추가해 해당 요청을 AI 서버로 전달했습니다.',
+        result: '배포 환경에서 실시간 STT와 화자 분석이 동작하게 되었습니다.',
+      },
+      {
+        title: '실시간 인식 결과의 문장이 끊기거나 붙던 문제',
+        problem: '인식 결과에서 문장이 중간에 끊기거나 여러 문장이 길게 붙어 회의록 가독성이 떨어졌습니다.',
+        cause: 'CLOVA 스트리밍은 문장이 아닌 끝점(EPD) 기준 단위로 응답하고, 분할 임계값(무음·지속시간·음절)의 기본값이 모두 미사용(0)이라 문장 경계를 앱에서 직접 판단해야 했습니다.',
+        solution: '무음 700ms·최대 발화 8초·음절 80개 기준의 semanticEpd를 설정하고, 문장부호를 우선으로 길이 조건을 결합한 종결 판정 로직으로 재설계했습니다. 최소 길이를 2자에서 5자로 올리고 끊김 판정에 길이 조건을 추가했으며, 임계값은 환경변수로 분리해 코드 수정 없이 조정할 수 있게 했습니다.',
+        result: '문장 중간 끊김과 과도하게 붙는 현상이 줄었습니다.',
+      },
+    ],
+    tags: ['Python', 'FastAPI', 'CLOVA Speech', 'WebSocket', 'gRPC', 'AudioWorklet', 'Object Storage', 'Spring Boot', 'Docker', 'Nginx', 'AWS EC2'],
     links: [
-      { label: 'GitHub',  href: 'https://github.com/nwkim6294/KW_Aius',          type: 'github'  },
-      { label: 'YouTube', href: 'https://www.youtube.com/watch?v=b-ltp2Gh6-s',   type: 'youtube' },
+      { label: 'GitHub',    href: 'https://github.com/DialoG1125',               type: 'github'  },
+      { label: 'YouTube',   href: 'https://www.youtube.com/watch?v=CXcnrlnhUwg', type: 'youtube' },
     ],
   },
   {
@@ -240,31 +250,21 @@ const PROJECTS: Project[] = [
   },
   {
     number: '05',
-    title: 'LG Aimers 9기 해커톤 — 투구 제구 성공 확률 예측',
-    subtitle: '팀 프로젝트(5인) · Phase 2 해커톤',
-    events: ['LG Aimers 9기 (LG AI연구원)', 'Private 리더보드 494위'],
-    desc: 'LG 트윈스 데이터분석팀이 출제한 과제로, 2019~2024 시즌 투구 데이터를 학습해 2025 시즌(정답 비공개) 투구의 제구 성공 확률을 예측하는 모델을 개발했습니다. 최종 Private 점수 969.63511로 494위를 기록했습니다(총 제출 48회).',
+    title: 'Robot Arm 센싱을 통한 AI 예시보전 솔루션 개발 및 구현',
+    subtitle: '팀 프로젝트',
+    events: ['산학연계 SW프로젝트', '2024년 대한산업공학회 추계학술대회', 'SW등록 C-2024-040063'],
+    desc: '산업용 로봇 팔(UR3e)의 6축 센서 데이터를 CAE+GRU 모델로 분석해 이상 동작을 실시간으로 탐지·시각화하는 AI 솔루션입니다.',
     role: [
-      '투구 단위 피처 설계 — 투수 최근 경기 흐름, 투수·타자 매치업 차이, 구종 분포 엔트로피, 카운트·주자·후반 이닝·2아웃을 합친 압박 점수, 월·카운트·이닝별 Trackman 구속·회전수·무브먼트 집계, 클러치·주자 있을 때·후반 이닝 조건부 제구 성공률 등 46개 피처',
-      '시간 누수 방지 — 집계 피처를 시즌·월 기준 과거 시점 값만 쓰도록 결합하고, 테스트 각 행을 독립적으로 예측하도록 룩업을 학습 시점에 미리 계산해 정적 파일로 사용',
-      'LightGBM·CatBoost 시드 앙상블과 로지스틱 회귀 스태킹으로 추론 파이프라인 구성, 팀원의 하이퍼파라미터·ID 피처 레시피와 결합',
+      '센서 데이터 수집 환경 구축 — WISE-2410·EVA-2210 장비를 UR3e 컨트롤러에 연결해 Modbus/TCP로 6축 센서 데이터(진동·전류·속도·위치·온도)를 실시간 수집, 3일간 일일 6시간 반복 동작으로 학습 데이터 확보',
+      'WISE-PaaS/Dashboard 구성 — SingleStat·Graph·Thermometer 패널로 센서 데이터와 이상 탐지 현황(정상·주의·이상) 시각화 (AI 모델: 타 팀원 담당, CAE MSE 0.0095 / GRU MSE 0.00004 달성)',
+      'AWS EC2에 Flask 서버와 MySQL 배포',
+      'LINE 실시간 알림 연동 (WISE-PaaS/Notification) — 이상 감지 시 담당자에게 즉시 푸시 발송, 팀장으로 일정·역할 분배 총괄',
     ],
-    decisions: [
-      {
-        title: '집계 피처는 과거 시점 값만 결합해 미래 정보 차단',
-        body: '투수·타자의 누적 성공률이나 Trackman 집계를 그대로 붙이면 같은 시점·미래 데이터가 섞일 수 있어서, 시즌과 월을 하나의 시간 키로 만들어 backward as-of 결합(같은 시점은 제외)으로 직전까지의 값만 쓰도록 했습니다.',
-      },
-      {
-        title: '테스트 행을 독립적으로 예측하도록 룩업을 사전 계산',
-        body: '추론 시 다른 테스트 행이나 전체 분포를 참조하지 않도록, 학습 데이터와 제공된 Trackman 과거 로그만으로 집계를 미리 계산해 정적 파일로 저장했습니다. 추론 스크립트는 각 행 자신의 값으로 조회하고 예측만 합니다.',
-      },
-      {
-        title: 'LightGBM과 CatBoost를 각각 10개 시드로 앙상블한 뒤 스태킹',
-        body: '두 모델의 예측을 시드별로 평균해 분산을 줄이고, 두 모델의 logit과 카운트 압박 지표를 입력으로 로지스틱 회귀 메타모델을 학습시켜 최종 확률을 만들었습니다.',
-      },
+    tags: ['Python', 'Flask', 'MySQL', 'TensorFlow', 'CAE', 'GRU', 'WISE-PaaS', 'Modbus', 'AWS EC2'],
+    links: [
+      { label: 'GitHub',  href: 'https://github.com/nwkim6294/KW_Aius',          type: 'github'  },
+      { label: 'YouTube', href: 'https://www.youtube.com/watch?v=b-ltp2Gh6-s',   type: 'youtube' },
     ],
-    tags: ['Python', 'LightGBM', 'CatBoost', 'pandas', 'Stacking', 'Trackman'],
-    links: [],
   },
 ];
 
@@ -304,14 +304,27 @@ export default function Projects() {
                 <div className={styles.roleBox}>
                   <span className={styles.roleLabel}>담당 역할</span>
                   <ul className={styles.roleList}>
-                    {p.role.map((r, i) => <li key={i}>{r}</li>)}
+                    {p.role.map((r, i) => {
+                      const [head, ...rest] = r.split(' — ');
+                      return rest.length > 0 ? (
+                        <li key={i}>
+                          <strong>{head}</strong>
+                          <span>{rest.join(' — ')}</span>
+                        </li>
+                      ) : (
+                        <li key={i}><strong>{r}</strong></li>
+                      );
+                    })}
                   </ul>
                 </div>
 
                 {/* 기술 선택 근거 */}
                 {p.decisions && (
-                  <div className={styles.detailBox}>
-                    <span className={styles.detailLabel}>기술 선택 근거</span>
+                  <details className={styles.fold}>
+                    <summary>
+                      <span className={styles.foldTitle}>기술 선택 근거</span>
+                      <span className={styles.foldCount}>{p.decisions.length}</span>
+                    </summary>
                     <ul className={styles.decisionList}>
                       {p.decisions.map((d) => (
                         <li key={d.title}>
@@ -320,25 +333,30 @@ export default function Projects() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </details>
                 )}
 
                 {/* 트러블슈팅 */}
                 {p.troubleshooting && (
-                  <div className={styles.detailBox}>
-                    <span className={styles.detailLabel}>트러블슈팅</span>
-                    {p.troubleshooting.map((t) => (
-                      <div key={t.title} className={styles.trouble}>
-                        <strong>{t.title}</strong>
-                        <dl>
-                          <dt>문제</dt><dd>{t.problem}</dd>
-                          <dt>원인</dt><dd>{t.cause}</dd>
-                          <dt>해결</dt><dd>{t.solution}</dd>
-                          <dt>결과</dt><dd>{t.result}</dd>
-                        </dl>
-                      </div>
-                    ))}
-                  </div>
+                  <details className={styles.fold}>
+                    <summary>
+                      <span className={styles.foldTitle}>트러블슈팅</span>
+                      <span className={styles.foldCount}>{p.troubleshooting.length}</span>
+                    </summary>
+                    <div className={styles.foldBody}>
+                      {p.troubleshooting.map((t) => (
+                        <div key={t.title} className={styles.trouble}>
+                          <strong>{t.title}</strong>
+                          <dl>
+                            <dt>문제</dt><dd>{t.problem}</dd>
+                            <dt>원인</dt><dd>{t.cause}</dd>
+                            <dt>해결</dt><dd>{t.solution}</dd>
+                            <dt>결과</dt><dd>{t.result}</dd>
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
                 )}
 
                 {/* 기술 태그 */}
