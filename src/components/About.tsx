@@ -21,13 +21,13 @@ const AWARDS = [
     title: '제8회 산학연계 SW프로젝트 전시회 장려상',
     org: '광운대학교 산학연계 SW프로젝트',
     date: '2024.11',
-    desc: '어드밴텍케이알 연계 — 협동로봇 AI 예지보전 및 실시간 모니터링 시스템 개발',
+    desc: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
   },
   {
     title: '2024 Advantech AIoT InnoWorks 프로그램 발표회 우수상',
     org: '어드밴텍케이알',
     date: '2024.09',
-    desc: '협동로봇 센서 데이터 기반 AI 이상 탐지 및 상태 예측 솔루션 개발',
+    desc: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
   },
   {
     title: '2021 이브와 공모전 입선',
