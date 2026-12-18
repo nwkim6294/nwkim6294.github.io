@@ -144,7 +144,9 @@ const PROJECTS: Project[] = [
       },
     ],
     tags: ['Python', 'LightGBM', 'CatBoost', 'pandas', 'Stacking', 'Trackman'],
-    links: [],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/lgamiers9/controlcast', type: 'github' },
+    ],
   },
   {
     number: '03',
@@ -250,7 +252,7 @@ const PROJECTS: Project[] = [
   },
   {
     number: '05',
-    title: 'Robot Arm 센싱을 통한 AI 예시보전 솔루션 개발 및 구현',
+    title: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
     subtitle: '팀 프로젝트',
     events: ['산학연계 SW프로젝트', '2024년 대한산업공학회 추계학술대회', 'SW등록 C-2024-040063'],
     desc: '산업용 로봇 팔(UR3e)의 6축 센서 데이터를 CAE+GRU 모델로 분석해 이상 동작을 실시간으로 탐지·시각화하는 AI 솔루션입니다.',
