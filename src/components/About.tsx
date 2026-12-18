@@ -19,13 +19,13 @@ const EDUCATION = [
 const AWARDS = [
   {
     title: '제8회 산학연계 SW프로젝트 전시회 장려상',
-    org: '광운대학교 산학연계 SW프로젝트',
+    org: '광운대학교 SW중심대학사업단',
     date: '2024.11',
     desc: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
   },
   {
     title: '2024 Advantech AIoT InnoWorks 프로그램 발표회 우수상',
-    org: '어드밴텍케이알(주)',
+    org: '광운대학교 인공지능융합대학',
     date: '2024.09',
     desc: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
   },
