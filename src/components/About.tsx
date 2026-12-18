@@ -25,7 +25,7 @@ const AWARDS = [
   },
   {
     title: '2024 Advantech AIoT InnoWorks 프로그램 발표회 우수상',
-    org: '어드밴텍케이알',
+    org: '어드밴텍케이알(주)',
     date: '2024.09',
     desc: 'Robot Arm 센싱을 통한 AI 예지보전 솔루션 개발 및 구현',
   },
