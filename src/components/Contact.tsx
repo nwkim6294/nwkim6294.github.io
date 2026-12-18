@@ -16,12 +16,12 @@ export default function Contact() {
           <p className={styles.desc}>
             새로운 프로젝트, 협업, 취업 제안을 기다리고 있습니다.<br />
           </p>
-          <a href="mailto:nwkim6294@gmail.com" className={styles.email}>
-            nwkim6294@gmail.com
+          <a href="mailto:nwkim6294@naver.com" className={styles.email}>
+            nwkim6294@naver.com
           </a>
           <div className={styles.socials}>
             <a href="https://github.com/nwkim6294" target="_blank" rel="noreferrer" className={styles.socialBtn}>GitHub</a>
-            <a href="/resume.pdf" download className={styles.resumeBtn}>이력서 다운로드 ↓</a>
+            <a href="/resume.pdf" download="김나운_이력서.pdf" className={styles.resumeBtn}>이력서 다운로드 ↓</a>
           </div>
         </motion.div>
       </div>
