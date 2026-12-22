@@ -16,12 +16,12 @@ const CATEGORIES: Category[] = [
   {
     label: 'Database',
     color: '#22c55e',
-    skills: ['MySQL', 'Redis'],
+    skills: ['MySQL'],
   },
   {
     label: 'AI',
     color: '#f59e0b',
-    skills: ['CLOVA Speech', 'YOLOv4', 'OpenCV', 'LightGBM', 'CatBoost'],
+    skills: ['CLOVA Speech', 'LightGBM', 'CatBoost'],
   },
   {
     label: 'Frontend',

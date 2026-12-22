@@ -40,7 +40,7 @@ const MINI_PROJECTS: MiniProject[] = [
     title: '아동 안전을 위한 인공지능 모니터링 시스템',
     year: '2021',
     event: '2021년도 대한전기학회 산업전기위원회 추계학술대회',
-    tags: ['Python', 'Raspberry Pi', 'Google Cloud API', 'AWS IoT', 'MQTT'],
+    tags: ['Python', 'Raspberry Pi', 'Google Cloud API', 'GPS'],
     links: [],
   },
   {
@@ -158,7 +158,7 @@ const PROJECTS: Project[] = [
       '실시간 STT 서버 개발 — 브라우저 AudioWorklet이 48kHz 입력을 16kHz Int16 PCM으로 변환해 WebSocket으로 전송하고, 서버에서 10ms(320B) 프레임으로 분할해 CLOVA Speech gRPC로 스트리밍',
       '화자 구분(Diarization) 구현 — 회의 종료 후 녹음본을 Object Storage에 업로드하고 CLOVA 장문 인식(비동기)으로 최대 10인 화자를 분리, 결과 JSON을 받아 화자별 발화와 발언 비율 산출',
       '프론트엔드 기본 구조 설계 — 서비스 페이지 9개의 HTML/CSS/JS 구조 설계, 실시간 음성 녹음·STT 처리 화면 구현',
-      '배포 환경 구성 — AI 서버 Dockerfile 작성, Docker Compose로 AI·백엔드·프론트·Redis·Caddy 구성(AWS RDS 연동), Caddy에 AI 서버 라우트 추가',
+      '배포 환경 구성 — AI 서버 Dockerfile 작성, 프론트 Nginx 리버스 프록시(/ws, /api/analyze) 구성, CORS·쿠키 설정 개선',
       'Spring Boot 백엔드와 STT·화자 분석 서버 연동',
     ],
     decisions: [
@@ -170,17 +170,13 @@ const PROJECTS: Project[] = [
         title: '브라우저에서 16kHz PCM으로 변환 후 서버에서 10ms 프레임 분할',
         body: '브라우저 마이크 입력(48kHz)을 AudioWorklet에서 16kHz Int16 PCM으로 변환해 WebSocket으로 보내고, 서버는 임의 크기로 도착하는 청크를 버퍼에 쌓아 정확히 10ms(320B) 단위로 잘라 gRPC에 전달합니다. 서버 마이크(PyAudio) 방식에서 브라우저 입력 방식으로 구조를 변경했습니다.',
       },
-      {
-        title: 'DB를 MySQL 컨테이너에서 AWS RDS로 전환',
-        body: 'Compose의 MySQL 컨테이너 대신 RDS를 사용하도록 구성하고, Redis에는 헬스체크를 두어 AI 서버가 Redis 정상 기동 이후에만 시작되도록 했습니다.',
-      },
     ],
     troubleshooting: [
       {
         title: '배포 환경에서 실시간 STT가 동작하지 않던 문제',
         problem: '로컬에서는 실시간 STT가 정상 동작했지만, 배포 후에는 음성 인식이 시작되지 않았습니다.',
         cause: 'WebSocket 주소가 ws://localhost:8000으로 하드코딩되어 있어, 배포 환경에서는 브라우저가 사용자 PC의 localhost로 접속을 시도했고 HTTPS 페이지의 ws:// 연결은 차단되었습니다. 또한 리버스 프록시에 AI 서버로 가는 경로가 없어 요청이 도달하지 못했습니다.',
-        solution: '페이지 프로토콜에 따라 ws/wss를 선택하고 location.host 기준 상대 경로로 변경했습니다. Caddy 리버스 프록시에 AI 서버 라우트(/ws, /api/analyze)를 추가해 해당 요청을 AI 서버로 전달했습니다.',
+        solution: '페이지 프로토콜에 따라 ws/wss를 선택하고 location.host 기준 상대 경로로 변경했습니다. 프론트 Nginx 리버스 프록시에 AI 서버 경로(/ws, /api/analyze)를 추가해 해당 요청을 AI 서버로 전달했습니다.',
         result: '배포 환경에서 실시간 STT와 화자 분석이 동작하게 되었습니다.',
       },
       {
@@ -191,7 +187,7 @@ const PROJECTS: Project[] = [
         result: '문장 중간 끊김과 과도하게 붙는 현상이 줄었습니다.',
       },
     ],
-    tags: ['Python', 'FastAPI', 'CLOVA Speech', 'WebSocket', 'gRPC', 'AudioWorklet', 'Object Storage', 'Spring Boot', 'Docker', 'Nginx', 'AWS EC2'],
+    tags: ['Python', 'FastAPI', 'CLOVA Speech', 'WebSocket', 'gRPC', 'AudioWorklet', 'Object Storage', 'Spring Boot', 'Docker', 'Nginx'],
     links: [
       { label: 'GitHub',    href: 'https://github.com/DialoG1125',               type: 'github'  },
       { label: 'YouTube',   href: 'https://www.youtube.com/watch?v=CXcnrlnhUwg', type: 'youtube' },
