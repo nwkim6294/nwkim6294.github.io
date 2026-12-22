@@ -83,17 +83,22 @@
 .btnPrimary:hover { opacity: .85; }
 
 .btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text);
   font-size: 14px;
-  font-weight: 500;
-  padding: 11px 0;
-  border: none;
+  font-weight: 600;
+  padding: 10px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
   cursor: pointer;
   font-family: 'Inter', 'Noto Sans KR', sans-serif;
-  transition: color .18s;
+  transition: border-color .18s, background .18s;
 }
-.btnGhost:hover { color: var(--text); }
+.btnGhost:hover { border-color: var(--text); background: rgba(0, 0, 0, .04); }
 
 /* ── Right: project preview list ── */
 .right {
