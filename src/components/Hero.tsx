@@ -58,8 +58,8 @@ export default function Hero() {
             <button className={styles.btnPrimary} onClick={() => scrollTo('#projects')}>
               프로젝트 보기
             </button>
-            <button className={styles.btnGhost} onClick={() => scrollTo('#contact')}>
-              연락하기 →
+            <button className={styles.btnGhost} onClick={() => window.open('https://github.com/nwkim6294', '_blank', 'noopener,noreferrer')}>
+              GitHub →
             </button>
           </motion.div>
         </div>
