@@ -21,7 +21,7 @@ export default function Contact() {
           </a>
           <div className={styles.socials}>
             <a href="https://github.com/nwkim6294" target="_blank" rel="noreferrer" className={styles.socialBtn}>GitHub</a>
-            <a href="/resume.pdf" download="김나운_이력서.pdf" className={styles.resumeBtn}>이력서 다운로드 ↓</a>
+            <a href="/김나운_이력서.pdf" download="김나운_이력서.pdf" className={styles.resumeBtn}>이력서 다운로드 ↓</a>
           </div>
         </motion.div>
       </div>
